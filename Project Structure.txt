@@ -1,0 +1,5 @@
+📦 Email-Scheduling-Automation  
+├── 📜 EmailScheduler.bas         (VBA module)  
+├── 📜 Sample_Email_Template.txt  (Placeholder)  
+├── 📜 README.md                  (Documentation)  
+└── 📜 Screenshot.png             (Demo image)  

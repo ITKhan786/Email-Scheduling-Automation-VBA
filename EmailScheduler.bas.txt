@@ -1,0 +1,46 @@
+' Outlook VBA Macro for Automated Email Scheduling
+' Description: Sends bulk personalized emails with dynamic placeholders.
+
+Sub SendScheduledEmails()
+    Dim OutlookApp As Object
+    Dim OutlookMail As Object
+    Dim RecipientList As Range
+    Dim Cell As Range
+    Dim EmailBody As String
+    Dim i As Integer
+    
+    ' Initialize Outlook
+    Set OutlookApp = CreateObject("Outlook.Application")
+    
+    ' Read recipient data from Excel (modify sheet/range as needed)
+    Set RecipientList = ThisWorkbook.Sheets("Contacts").Range("A2:D100") ' Columns: Name, Email, Subject, CustomField
+    
+    ' Template path (or hardcode below)
+    EmailBody = ReadTextFile("C:\Email_Template.txt") ' Or use a string
+    
+    For Each Cell In RecipientList.Columns(1).Cells
+        If Cell.Value <> "" Then
+            Set OutlookMail = OutlookApp.CreateItem(0) ' 0 = olMailItem
+            
+            ' Personalize email
+            With OutlookMail
+                .To = Cell.Offset(0, 1).Value  ' Email column
+                .Subject = Cell.Offset(0, 2).Value ' Subject column
+                .HTMLBody = Replace(EmailBody, "{{Name}}", Cell.Value) ' Dynamic placeholder
+                .Send ' Or use .Display to review before sending
+            End With
+            
+            i = i + 1
+        End If
+    Next Cell
+    
+    MsgBox i & " emails sent successfully!", vbInformation
+End Sub
+
+Function ReadTextFile(FilePath As String) As String
+    Dim FileContent As String
+    Open FilePath For Input As #1
+    FileContent = Input$(LOF(1), 1)
+    Close #1
+    ReadTextFile = FileContent
+End Function
